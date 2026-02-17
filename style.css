@@ -1,0 +1,221 @@
+:root {
+    --color-bg: #E0F7FA;
+    /* Light Cyan */
+    --color-text: #37474F;
+    /* Blue Grey */
+    --color-accent: #26C6DA;
+    /* Cyan */
+    --color-accent-hover: #00BCD4;
+    --color-white: #FFFFFF;
+    --font-main: 'Fredoka', 'M PLUS Rounded 1c', sans-serif;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-bg);
+    background-image: radial-gradient(#B2EBF2 10%, transparent 10%);
+    background-size: 20px 20px;
+    font-family: var(--font-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--color-text);
+}
+
+#app {
+    text-align: center;
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+h1 {
+    font-size: 2rem;
+    color: var(--color-accent);
+    text-shadow: 2px 2px 0px #fff;
+    margin-bottom: 10px;
+}
+
+.tooth-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+}
+
+.tooth-svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.1));
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes scrub {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-5deg);
+    }
+
+    75% {
+        transform: rotate(5deg);
+    }
+}
+
+@keyframes sparkle {
+
+    0%,
+    100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+.tooth-svg {
+    animation: float 4s ease-in-out infinite;
+}
+
+.running .tooth-svg {
+    animation: scrub 0.5s ease-in-out infinite;
+}
+
+.running .toothbrush {
+    opacity: 1;
+    animation: scrub 0.2s linear infinite;
+    /* Brush moves faster */
+}
+
+/* Controls */
+.controls-container {
+    background: rgba(255, 255, 255, 0.8);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    backdrop-filter: blur(5px);
+}
+
+.time-display {
+    font-size: 4rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-bottom: 20px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+}
+
+.preset-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.btn {
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.btn:active {
+    transform: scale(0.95);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.btn.preset {
+    background: var(--color-white);
+    color: var(--color-accent);
+    border: 2px solid var(--color-accent);
+    min-width: 70px;
+}
+
+.btn.preset:hover {
+    background: var(--color-accent);
+    color: white;
+}
+
+.btn.primary {
+    background: var(--color-accent);
+    color: white;
+    font-size: 1.1rem;
+    padding: 12px 30px;
+    width: 100px;
+}
+
+.btn.primary:hover {
+    background: var(--color-accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(38, 198, 218, 0.4);
+}
+
+.btn.secondary {
+    background: #ECEFF1;
+    color: #78909C;
+    font-size: 1rem;
+}
+
+.btn.secondary:hover {
+    background: #CFD8DC;
+}
+
+.manual-input {
+    border-top: 1px solid #ECEFF1;
+    padding-top: 10px;
+    font-size: 0.9rem;
+    color: #78909C;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.manual-input input {
+    border: 1px solid #CFD8DC;
+    border-radius: 8px;
+    padding: 5px;
+    width: 60px;
+    text-align: center;
+    font-family: inherit;
+    color: var(--color-text);
+    background: #FAFAFA;
+}
+
+.manual-input input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+}
